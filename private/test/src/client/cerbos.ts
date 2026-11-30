@@ -529,7 +529,7 @@ export function testCerbosServiceClient(
                 scope: "test",
                 attr: {},
               },
-              action: "edit",
+              action: "edit", // eslint-disable-line @typescript-eslint/no-deprecated
               auxData,
               includeMetadata: true,
               requestId: "42",
@@ -559,7 +559,7 @@ export function testCerbosServiceClient(
                   conditionString: versionIsAtLeast("0.18.0", cerbosVersion)
                     ? '(eq request.resource.attr.owner "me@example.com")'
                     : '(request.resource.attr.owner == "me@example.com")',
-                  matchedScope: "test",
+                  matchedScope: "test", // eslint-disable-line @typescript-eslint/no-deprecated
                   matchedScopes: {},
                 },
               } satisfies PlanResourcesResponse);
@@ -653,7 +653,7 @@ export function testCerbosServiceClient(
                   metadata: {
                     conditionString:
                       '(eq request.resource.attr.owner "me@example.com")',
-                    matchedScope: "",
+                    matchedScope: "", // eslint-disable-line @typescript-eslint/no-deprecated
                     matchedScopes: {
                       edit: "test",
                     },

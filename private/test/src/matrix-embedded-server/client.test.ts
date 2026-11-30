@@ -462,7 +462,7 @@ describe("Embedded", () => {
                 output: {
                   policyVersion: resource.policyVersion,
                   scope: resource.scope,
-                  action: "edit",
+                  action: "edit", // eslint-disable-line @typescript-eslint/no-deprecated
                   actions: ["edit"],
                   kind: PlanKind.CONDITIONAL,
                   condition: new PlanExpression("eq", [

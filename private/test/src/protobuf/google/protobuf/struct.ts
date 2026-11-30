@@ -12,10 +12,10 @@ export enum NullValue {
   NULL_VALUE = 0,
 }
 
-export function nullValueToJSON(object: NullValue): string {
+export function nullValueToJSON(object: NullValue): string | null {
   switch (object) {
     case NullValue.NULL_VALUE:
-      return "NULL_VALUE";
+      return null;
     default:
       throw new globalThis.Error(
         "Unrecognized enum value " + object + " for enum NullValue",

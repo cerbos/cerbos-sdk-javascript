@@ -31,7 +31,7 @@ jobs:
         run: pnpm run generate
 
       - name: Create pull request
-        uses: cerbos/actions/create-pull-request@fbb87be09441f0d105713c45366bd81eb125b8c5 # main
+        uses: cerbos/actions/create-pull-request@c44e96f2fc96e490b4727d68dcb773ac64d3ee41 # main
         with:
           client-id: ${{ secrets.CERBOS_BOT_CLIENT_ID }}
           private-key: ${{ secrets.CERBOS_BOT_PRIVATE_KEY }}
@@ -47,6 +47,6 @@ jobs:
 
       - name: Notify Slack on failure
         if: failure()
-        uses: cerbos/actions/notify-slack@fbb87be09441f0d105713c45366bd81eb125b8c5 # main
+        uses: cerbos/actions/notify-slack@c44e96f2fc96e490b4727d68dcb773ac64d3ee41 # main
         with:
           webhook-url: ${{ secrets.SLACK_CI_NOTIFICATIONS_WEBHOOK_URL }}

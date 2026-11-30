@@ -566,7 +566,7 @@ describe("Client", () => {
                 owner: "me@example.com",
               },
             },
-            action: "edit",
+            action: "edit", // eslint-disable-line @typescript-eslint/no-deprecated
             auxData: { jwt: { token } },
             includeMetadata: true,
             requestId: "plan-resources-jwt-unconditional",
@@ -621,7 +621,7 @@ describe("Client", () => {
                 },
                 output: {
                   requestId: request.requestId,
-                  action: request.action,
+                  action: request.action, // eslint-disable-line @typescript-eslint/no-deprecated
                   actions: [request.action],
                   policyVersion: "1",
                   scope: "test",
@@ -646,7 +646,7 @@ describe("Client", () => {
                 owner: "me@example.com",
               },
             },
-            action: "edit",
+            action: "edit", // eslint-disable-line @typescript-eslint/no-deprecated
             auxData: { jwts: { app: { token } } },
             includeMetadata: true,
             requestId: "plan-resources-jwts-unconditional",
@@ -701,7 +701,7 @@ describe("Client", () => {
                 },
                 output: {
                   requestId: request.requestId,
-                  action: request.action,
+                  action: request.action, // eslint-disable-line @typescript-eslint/no-deprecated
                   actions: [request.action],
                   policyVersion: "1",
                   scope: "test",
@@ -724,7 +724,7 @@ describe("Client", () => {
               scope: "test",
               attr: {},
             },
-            action: "edit",
+            action: "edit", // eslint-disable-line @typescript-eslint/no-deprecated
             auxData: { jwt: { token } },
             includeMetadata: true,
             requestId: "plan-resources-jwt-conditional",
@@ -779,7 +779,7 @@ describe("Client", () => {
                 },
                 output: {
                   requestId: request.requestId,
-                  action: request.action,
+                  action: request.action, // eslint-disable-line @typescript-eslint/no-deprecated
                   actions: [request.action],
                   policyVersion: "1",
                   scope: "test",
@@ -808,7 +808,7 @@ describe("Client", () => {
               scope: "test",
               attr: {},
             },
-            action: "edit",
+            action: "edit", // eslint-disable-line @typescript-eslint/no-deprecated
             auxData: { jwts: { app: { token } } },
             includeMetadata: true,
             requestId: "plan-resources-jwts-conditional",
@@ -863,7 +863,7 @@ describe("Client", () => {
                 },
                 output: {
                   requestId: request.requestId,
-                  action: request.action,
+                  action: request.action, // eslint-disable-line @typescript-eslint/no-deprecated
                   actions: [request.action],
                   policyVersion: "1",
                   scope: "test",
