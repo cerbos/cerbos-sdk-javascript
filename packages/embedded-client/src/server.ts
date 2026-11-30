@@ -447,7 +447,7 @@ function clientPlanResourcesResponse(
       ? {
           $typeName: "cerbos.response.v1.PlanResourcesResponse.Meta",
           filterDebug: output.filterDebug,
-          matchedScope: actions.length
+          matchedScope: actions.length // eslint-disable-line @typescript-eslint/no-deprecated
             ? ""
             : (output.matchedScopes[action] ?? ""),
           matchedScopes: actions.length ? output.matchedScopes : {},
