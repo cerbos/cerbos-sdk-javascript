@@ -254,7 +254,8 @@ message OutlierDetectionLoadBalancingConfig {
   google.protobuf.Duration max_ejection_time = 3;
 
   // The maximum % of an address list that can be ejected due to outlier
-  // detection. Defaults to 10% but will eject at least one address regardless of the value.
+  // detection. Defaults to 10%. Ejection never takes the ejected percentage
+  // above this value, so a value of 0 disables ejection.
   google.protobuf.UInt32Value max_ejection_percent = 4;
 
   // Parameters for the success rate ejection algorithm.
@@ -294,7 +295,7 @@ message OutlierDetectionLoadBalancingConfig {
   // some threshold, independently of any other endpoint.
   message FailurePercentageEjection {
     // The failure percentage to use when determining failure percentage-based outlier detection. If
-    // the failure percentage of a given address is greater than or equal to this value, it will be
+    // the failure percentage of a given address is greater than this value, it will be
     // ejected. Defaults to 85.
     google.protobuf.UInt32Value threshold = 1;
 
@@ -488,6 +489,35 @@ message RandomSubsettingLoadBalancingConfig {
   repeated LoadBalancingConfig child_policy = 2;
 }
 
+// Configuration for the autosharding_experimental LB policy.
+// See gFRC A119.
+message AutoShardingLoadBalancingPolicyConfig {
+  // Key to pass to the "Channel Factory" to create a gRPC Channel to the
+  // sharding service.
+  string channel_factory_key = 1;
+
+  // A unique ID sent to the sharding service to locate assignments.
+  //
+  // Can optionally contain a "%s" token that will be replaced with the
+  // "Locality" before sending. If a "%s" token is present, but the "Locality"
+  // information is not available to the LB policy, the token will be replaced
+  // with an empty string.
+  string autosharding_target = 2;
+
+  // Name of the request header containing the application-defined key. This key
+  // is used to look up the matching key-range assigned by the sharding service.
+  string key_header_name = 3;
+
+  // If true, fallback mechanism is enabled.
+  bool enable_fallback = 4;
+
+  // How long to wait for the initial assignment from the sharding service. If
+  // no assignment is received before the timer fires, the LB policy  will either
+  // go into fallback mode (if enable_fallback is true) or fail RPCs.
+  // Defaults to 60 seconds if not specified.
+  google.protobuf.Duration initial_assignment_timeout = 5;
+}
+
 // Selects LB policy and provides corresponding configuration.
 //
 // In general, all instances of this field should be repeated. Clients will
@@ -555,6 +585,8 @@ message LoadBalancingConfig {
         17 [json_name = "least_request_experimental"];
     RandomSubsettingLoadBalancingConfig random_subsetting_experimental =
         21 [json_name = "random_subsetting_experimental"];
+    AutoShardingLoadBalancingPolicyConfig autosharding_experimental = 22
+        [json_name = "autosharding_experimental"];
 
     // Deprecated xDS-related policies.
     XdsClusterResolverLoadBalancingPolicyConfig
@@ -568,7 +600,7 @@ message LoadBalancingConfig {
     XdsConfig xds_experimental = 5 [json_name = "xds_experimental",
                                     deprecated = true];
 
-    // Next available ID: 22
+    // Next available ID: 23
   }
 }
 
