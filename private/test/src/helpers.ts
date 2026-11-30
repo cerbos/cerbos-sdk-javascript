@@ -22,7 +22,7 @@ import { describe, expect } from "vitest";
 import type { Client, DecisionLogEntry } from "@cerbos/core";
 import { CheckResourcesResult } from "@cerbos/core";
 
-import type { QueryServiceClient } from "./protobuf/jaeger/proto/api_v3/query_service.js";
+import type { QueryServiceClient } from "./protobuf/jaeger/api_v3/query_service.js";
 import type {
   Span as SpanProto,
   TracesData,

@@ -46,9 +46,27 @@ message IngestBatch {
   }];
 }
 
+message IngestTarget {
+  oneof target {
+    option (buf.validate.oneof).required = true;
+    string workspace_id = 1 [(buf.validate.field).string.len = 12];
+    string deployment_id = 2 [(buf.validate.field).string.len = 12];
+  }
+}
+
 message IngestRequest {
   cerbos.cloud.pdp.v1.Identifier pdp_id = 1 [(buf.validate.field).required = true];
   IngestBatch batch = 2 [(buf.validate.field).required = true];
+  IngestTarget target = 3;
+}
+
+// RawIngestRequest is wire-identical alias of IngestRequest for clients
+// that already hold the batch in serialized form.
+message RawIngestRequest {
+  cerbos.cloud.pdp.v1.Identifier pdp_id = 1 [(buf.validate.field).required = true];
+  // A serialized IngestBatch message.
+  bytes batch = 2 [(buf.validate.field).bytes.min_len = 1];
+  IngestTarget target = 3;
 }
 
 message IngestResponse {

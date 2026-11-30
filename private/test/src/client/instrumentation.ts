@@ -42,7 +42,7 @@ import {
   getDecisionLogEntry,
   invalidArgumentDetails,
 } from "../helpers.js";
-import { QueryServiceClient } from "../protobuf/jaeger/proto/api_v3/query_service.js";
+import { QueryServiceClient } from "../protobuf/jaeger/api_v3/query_service.js";
 import type { KeyValue as KeyValueProto } from "../protobuf/opentelemetry/proto/common/v1/common.js";
 import type { Span as SpanProto } from "../protobuf/opentelemetry/proto/trace/v1/trace.js";
 import { Span_SpanKind as SpanKindProto } from "../protobuf/opentelemetry/proto/trace/v1/trace.js";

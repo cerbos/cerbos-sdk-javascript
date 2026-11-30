@@ -28,6 +28,7 @@ jobs:
         run: pnpm run proto
 
       - name: Generate code
+        continue-on-error: true
         run: pnpm run generate
 
       - name: Create pull request
