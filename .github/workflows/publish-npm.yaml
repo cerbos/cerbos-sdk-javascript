@@ -33,6 +33,6 @@ jobs:
 
       - name: Notify Slack on failure
         if: failure()
-        uses: cerbos/actions/notify-slack@c44e96f2fc96e490b4727d68dcb773ac64d3ee41 # main
+        uses: cerbos/actions/notify-slack@a26c3ce73160028a34d748be84aca02d358b702c # main
         with:
           webhook-url: ${{ secrets.SLACK_CI_NOTIFICATIONS_WEBHOOK_URL }}

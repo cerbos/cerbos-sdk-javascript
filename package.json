@@ -4,12 +4,12 @@
   "devEngines": {
     "packageManager": {
       "name": "pnpm",
-      "version": "12.23.0",
+      "version": "12.26.0",
       "onFail": "download"
     },
     "runtime": {
       "name": "node",
-      "version": "26.13.1",
+      "version": "26.14.0",
       "onFail": "warn"
     }
   },
@@ -62,14 +62,14 @@
     "@tsconfig/node22": "22.0.7",
     "@tsconfig/strictest": "2.0.9",
     "@types/node": "22.20.7",
-    "@types/web": "0.0.367",
+    "@types/web": "0.0.368",
     "@typescript/native": "npm:typescript@7.0.2",
     "depcheck": "1.4.7",
-    "eslint": "10.15.0",
+    "eslint": "10.16.0",
     "npm": "12.2.3",
     "prettier": "3.10.1",
     "prettier-plugin-pkg": "0.22.1",
-    "ts-proto": "2.23.9",
+    "ts-proto": "2.23.11",
     "tsx": "4.23.15",
     "typedoc": "0.28.20",
     "typedoc-plugin-mdn-links": "5.1.1",
