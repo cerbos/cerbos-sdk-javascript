@@ -65,9 +65,9 @@
   },
   "dependencies": {
     "@cerbos/core": "^0.33.3",
-    "@connectrpc/connect": "^2.3.0",
-    "@connectrpc/connect-node": "^2.3.0",
-    "@connectrpc/connect-web": "^2.3.0",
+    "@connectrpc/connect": "^2.4.2",
+    "@connectrpc/connect-node": "^2.4.2",
+    "@connectrpc/connect-web": "^2.4.2",
     "@connectrpc/validate": "^0.2.0"
   },
   "publishConfig": {
