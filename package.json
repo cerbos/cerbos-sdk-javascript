@@ -4,12 +4,12 @@
   "devEngines": {
     "packageManager": {
       "name": "pnpm",
-      "version": "12.26.0",
+      "version": "12.30.1",
       "onFail": "download"
     },
     "runtime": {
       "name": "node",
-      "version": "26.14.0",
+      "version": "26.15.1",
       "onFail": "warn"
     }
   },
@@ -55,22 +55,22 @@
     "test:servers:stop": "pnpm run --filter=./private/test test:servers:stop"
   },
   "devDependencies": {
-    "@arethetypeswrong/cli": "0.18.5",
-    "@bufbuild/buf": "1.75.0",
+    "@arethetypeswrong/cli": "0.18.6",
+    "@bufbuild/buf": "1.76.0",
     "@bufbuild/protoc-gen-es": "2.17.0",
     "@cerbos/sdk-javascript-eslint": "workspace:*",
-    "@tsconfig/node22": "22.0.7",
+    "@tsconfig/node22": "22.0.8",
     "@tsconfig/strictest": "2.0.9",
-    "@types/node": "22.20.7",
-    "@types/web": "0.0.368",
-    "@typescript/native": "npm:typescript@7.0.2",
+    "@types/node": "22.20.8",
+    "@types/web": "0.0.369",
+    "@typescript/native": "npm:typescript@7.1.2",
     "depcheck": "1.4.7",
-    "eslint": "10.16.0",
+    "eslint": "10.17.0",
     "npm": "12.2.3",
-    "prettier": "3.10.1",
+    "prettier": "3.10.3",
     "prettier-plugin-pkg": "0.22.1",
-    "ts-proto": "2.23.11",
-    "tsx": "4.23.15",
+    "ts-proto": "2.25.2",
+    "tsx": "4.23.16",
     "typedoc": "0.28.20",
     "typedoc-plugin-mdn-links": "5.1.1",
     "typescript": "npm:@typescript/typescript6@6.0.2"
